@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture of Dewata - Jelajahi Kebudayaan Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- TAMBAHAN --- */
+        /* Memastikan semua gambar responsif secara default */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            background-color: rgba(139, 69, 19, 0.9);
+            /* --- TAMBAHAN --- */
+            /* Menjamin transisi yang mulus untuk perubahan tinggi nav */
+            transition: padding 0.3s ease; 
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+
+        .navbar-logo {
+            height: 50px; 
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+        .navbar-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .logo-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            /* --- TAMBAHAN --- */
+            transition: all 0.3s ease; /* Transisi untuk menu mobile */
+        }
+
+        .nav-links a {
+            color: #FFF;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            transform: translateY(-3px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- TAMBAHAN: Style untuk Hamburger Menu --- */
+        .hamburger-menu {
+            display: none; /* Sembunyi di desktop */
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1001; /* Pastikan di atas nav-links */
+        }
+
+        .hamburger-menu .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #FFF;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Animasi 'X' saat menu aktif */
+        .hamburger-menu.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger-menu.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        /* --- AKHIR TAMBAHAN --- */
+
+
+        /* Halaman 1 - Dashboard */
+        #page1 {
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative; 
+            padding-top: 80px; /* Default padding top */
+        }
+
+        #page1::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1; 
+        }
+
+        /* ... (Sisa CSS Anda yang tidak berubah) ... */
+        .ornament {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+            z-index: 2; 
+        }
+
+        .ornament-top-left {
+            top: 80px;
+            left: 0;
+        }
+
+        .ornament-top-right {
+            top: 80px;
+            right: 0;
+            animation-delay: -3s;
+        }
+
+        .ornament-bottom-left {
+            bottom: 0;
+            left: 0;
+            animation-delay: -1.5s;
+        }
+
+        .ornament-bottom-right {
+            bottom: 0;
+            right: 0;
+            animation-delay: -4.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10; 
+            position: relative; 
+        }
+
+        /* --- Perubahan CSS untuk Logo Interaktif --- */
+        .logo-group {
+            display: flex;
+            justify-content: center; 
+            align-items: flex-start; /* Ubah ke flex-start */
+            gap: 30px; 
+            margin: 0 auto;
+            transition: all 0.5s ease;
+        }
+
+        .logo-card {
+            display: flex;
+            width: 300px;
+            height: 300px;
+            transition: all 0.5s ease;
+            align-items: center; /* Tengahkan logo dan deskripsi secara vertikal */
+        }
+
+        .main-logo {
+            width: 300px; 
+            height: 300px; 
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border-radius: 50%; 
+            background-color: rgba(255, 255, 255, 0.8); 
+            flex-shrink: 0; /* Mencegah logo menyusut */
+        }
+        
+        .main-logo:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .logo-description {
+            width: 350px; /* Lebar panel deskripsi */
+            height: 300px; /* Samakan tinggi dengan logo */
+            display: none; /* Sembunyi secara default */
+            padding: 25px;
+            margin-left: 30px; /* Jarak dari logo */
+            background: rgba(255, 255, 255, 0.95); /* Latar belakang panel */
+            color: #333; /* Warna teks */
+            border-radius: 20px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            flex-shrink: 0; /* Mencegah deskripsi menyusut */
+            overflow-y: auto; /* Jika teks terlalu panjang */
+        }
+
+        .logo-description h4 {
+            font-size: 20px;
+            color: #8B4513; /* Coklat tua */
+            margin-bottom: 10px;
+        }
+
+        .logo-description p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #8B4513;
+            color: #FFD700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .close-btn:hover {
+            background: #654321;
+            transform: scale(1.05);
+        }
+        
+        /* --- CSS State (Saat Aktif) --- */
+
+        /* Saat salah satu logo aktif, sembunyikan yang lain */
+        .logo-group.active .logo-card:not(.active) {
+            display: none;
+        }
+
+        /* Saat logo-card aktif, lebarkan kontainernya */
+        .logo-card.active {
+            width: 700px; /* 300px (logo) + 30px (gap) + 350px (desc) + 20px (buffer) */
+        }
+
+        /* Tampilkan deskripsi saat card aktif */
+        .logo-card.active .logo-description {
+            display: block;
+        }
+
+        /* ----------------------------------------------- */
+
+        .hero-title {
+            font-size: 48px; 
+            font-weight: bold;
+            color: #FFD700; 
+            text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.7); 
+            letter-spacing: 4px;
+            margin-top: 30px; 
+            margin-bottom: 20px; 
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-title:hover {
+            transform: scale(1.05);
+            color: #FFF;
+            text-shadow: 4px 4px 15px rgba(255, 215, 0, 0.9);
+        }
+
+        .cta-text {
+            margin-top: 40px; 
+            font-size: 36px;
+            font-weight: bold;
+            color: #FFF;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9),
+                         0 0 20px rgba(255, 215, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 20px 40px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.8), rgba(101, 67, 33, 0.8));
+            border: 3px solid #FFD700; 
+            display: inline-block;
+        }
+
+        .cta-text:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.9), rgba(218, 165, 32, 0.9));
+            color: #654321;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        .cta-deskripsi {
+            color: #FFFFFF; 
+            font-size: 22px; 
+            font-weight: 500; 
+            line-height: 1.6; 
+            max-width: 700px; 
+            margin: 0 auto;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8); 
+            padding: 0 20px; 
+            cursor: pointer; 
+        }
+
+        /* --- CSS Footer --- */
+        .site-footer {
+            background: linear-gradient(135deg, #654321, #8B4513);
+            color: #FFF;
+            padding: 60px 20px 20px 20px;
+            position: relative;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 280px;
+            padding: 0 20px;
+        }
+
+        .footer-column h4 {
+            font-size: 22px;
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .footer-column p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #FFF;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #FFD700;
+            text-decoration: underline;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.3); 
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: #DDD;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            
+            /* --- PERUBAHAN UNTUK NAV MOBILE --- */
+            nav {
+                padding: 15px 20px;
+                /* Hapus flex-direction dan gap agar hamburger di kanan */
+                flex-direction: row; 
+                /* gap: 15px; */ /* Dihapus */
+            }
+
+            /* --- TAMBAHAN: Tampilkan Hamburger --- */
+            .hamburger-menu {
+                display: flex; /* Tampilkan di mobile */
+            }
+
+            .logo-title {
+                font-size: 24px;
+            }
+
+            /* --- PERUBAHAN: Sembunyikan Nav-Links dan ubah jadi menu dropdown --- */
+            .nav-links {
+                /* Sembunyikan dan posisikan */
+                display: none; /* Sembunyi by default */
+                position: absolute;
+                /* Hitungan: padding 15px (atas) + logo 50px + padding 15px (bawah) = 80px 
+                   Jika logo Anda lebih kecil, sesuaikan angka ini.
+                */
+                top: 80px; 
+                left: 0;
+                width: 100%;
+                background-color: rgba(139, 69, 19, 0.95); /* Samakan dengan nav */
+                
+                /* Ubah jadi menu vertikal */
+                flex-direction: column;
+                align-items: center;
+                gap: 30px; /* Beri jarak lebih besar untuk menu vertikal */
+                padding: 30px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+
+            /* --- TAMBAHAN: Class .active untuk memunculkan menu --- */
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links a {
+                font-size: 20px; /* Perbesar sedikit untuk mobile menu */
+            }
+            /* --- AKHIR PERUBAHAN NAV MOBILE --- */
+
+            /* --- Penyesuaian Halaman 1 --- */
+            #page1 {
+                /* Sesuaikan padding-top dengan tinggi navbar mobile baru (80px) + 20px = 100px */
+                padding-top: 100px;
+                padding-bottom: 20px; /* Tambah padding bawah */
+                min-height: 100vh;
+                height: auto; /* Biarkan tinggi menyesuaikan konten */
+            }
+            
+            /* --- Penyesuaian Logo Interaktif di Mobile --- */
+            .logo-group {
+                flex-direction: column; /* Tumpuk secara vertikal */
+                gap: 20px;
+                align-items: center; /* Tengahkan grup */
+            }
+
+            .logo-card {
+                flex-direction: column; /* Tumpuk logo di atas deskripsi */
+                width: 90%; /* Buat lebih fluid */
+                max-width: 320px; /* Batas maks */
+                height: auto; /* Tinggi otomatis */
+            }
+
+            .main-logo {
+                width: 200px; 
+                height: 200px; 
+            }
+
+            .logo-description {
+                width: 100%; /* Lebar penuh */
+                height: auto;
+                margin-left: 0;
+                margin-top: 20px; /* Jarak dari logo */
+            }
+
+            /* Saat aktif di mobile, jangan ubah lebar, cukup tampilkan deskripsi */
+            .logo-card.active {
+                width: 90%; /* Samakan dengan non-aktif */
+                max-width: 320px;
+            }
+
+            /* Saat grup aktif di mobile, tetap tampilkan keduanya (karena sudah vertikal) */
+            .logo-group.active .logo-card:not(.active) {
+                display: flex;
+            }
+            /* --------------------------------------------- */
+
+
+            .hero-title {
+                font-size: 36px; 
+                margin-top: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .cta-text {
+                font-size: 24px;
+                padding: 15px 30px;
+            }
+            
+            .cta-deskripsi {
+                font-size: 18px; 
+                margin-top: 0; 
+                padding: 0 10px; /* Beri sedikit padding horizontal */
+            }
+            
+            .ornament {
+                width: 100px;
+                height: 100px;
+            }
+            
+            /* --- Penyesuaian Ornamen Top-Left/Right --- */
+            .ornament-top-left, .ornament-top-right {
+                 top: 90px; /* Sesuaikan dengan tinggi nav mobile */
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        /* --- TAMBAHAN: Breakpoint yang lebih kecil --- */
+        /* Untuk HP yang sangat kecil, misal 320px */
+        @media (max-width: 360px) {
+            .logo-title {
+                font-size: 20px; /* Kecilkan lagi font logo */
+            }
+
+            .hero-title {
+                font-size: 28px; /* Kecilkan judul */
+            }
+            
+            .cta-text {
+                font-size: 18px; /* Kecilkan tombol CTA */
+                padding: 12px 25px;
+                margin-top: 20px;
+            }
+
+            .cta-deskripsi {
+                font-size: 16px;
+            }
+
+            .ornament {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <nav id="navbar">
+        <div class="logo-container">
+            <img src="image/logocodd.png" alt="Logo" class="navbar-logo">
+            <div class="logo-title">Culture of Dewata</div>
+        </div>
+
+        <div class="hamburger-menu" id="hamburger-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <div class="nav-links" id="nav-links"> <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Home</a>
+            <a href="https://cultureindewata.netlify.app/" target="_blank">Kebudayaan</a>
+            <a href="#" onclick="scrollToAbout(); return false;">About</a>
+        </div>
+    </nav>
+
+    <div id="page1">
+        <div class="ornament ornament-top-left" style="background-image: url('image/TopL.png');"></div>
+        <div class="ornament ornament-top-right" style="background-image: url('image/TopR.png');"></div>
+        <div class="ornament ornament-bottom-left" style="background-image: url('image/botL.png');"></div>
+        <div class="ornament ornament-bottom-right" style="background-image: url('image/botR.png');"></div>
+
+        <div class="hero-content">
+            
+            <div class="logo-group" id="logo-group">
+                
+                <div class="logo-card" id="cod-card">
+                    <div class="main-logo" id="cod-logo" style="background-image: url('image/logocodd.png');"></div>
+                    <div class="logo-description">
+                        <h4>Tentang Culture of Dewata</h4>
+                        <p>Culture of Dewata adalah sebuah platform digital yang didedikasikan untuk merayakan, mendokumentasikan, dan melestarikan kekayaan warisan budaya Indonesia.</p>
+                        <button class="close-btn" data-target="cod-card">Tutup</button>
+                    </div>
+                </div>
+                
+                <div class="logo-card" id="kemdikbud-card">
+                    <div class="main-logo" id="kemdikbud-logo" style="background-image: url('image/kemdikbud.png');"></div>
+                    <div class="logo-description">
+                        <h4>Dukungan Kementrian</h4>
+                        <p>Platform ini didukung penuh oleh Kementrian Kebudayaan untuk memperkenalkan keindahan budaya Indonesia ke panggung dunia dan generasi mendatang.</p>
+                        <button class="close-btn" data-target="kemdikbud-card">Tutup</button>
+                    </div>
+                </div>
+
+            </div>
+            <h1 class="hero-title">Culture of Dewata</h1>
+            
+            <div class="cta-deskripsi">Selamat datang di Culture of Dewata. Platform digital untuk merayakan, menjelajahi, dan melestarikan kekayaan warisan budaya Indonesia yang tak ternilai.</div>
+             <div class="cta-text" onclick="window.open('https://cultureindewata.netlify.app/', '_blank');">Klik untuk Jelajahi Kekayaan Budaya Nusantara</div>
+        </div>
+
+    </div>
+
+    <footer class="site-footer" id="about-page1">
+        <div class="footer-container">
+            
+            <div class="footer-column">
+                <h4>Tentang Culture of Dewata</h4>
+                <p>Culture of Dewata adalah sebuah platform dan inisiatif digital yang lahir dari kecintaan terhadap warisan luhur Nusantara. Kami mendedikasikan diri untuk menjadi gerbang utama (gateway) Anda dalam menjelajahi, memahami, dan turut melestarikan ribuan keajaiban budaya Indonesia. Misi kami adalah mendokumentasikan dan mempromosikan keragaman budaya mulai dari tarian sakral, seni ukir yang rumit, kain tenun tradisional, upacara adat, hingga kearifan lokal agar dapat diakses oleh siapa saja, di mana saja. Kami percaya dengan menghubungkan generasi masa kini dengan akar tradisi bangsa, kita dapat menjaga warisan ini tetap hidup dan relevan untuk masa depan.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Link Cepat</h4>
+                <ul>
+                    <li><a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Beranda</a></li>
+                    <li><a href="https://cultureindewata.netlify.app/" target="_blank">Kebudayaan</a></li>
+                    <li><a href="#" onclick="scrollToAbout(); return false;">Tentang Kami</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Kontak</h4>
+                <p>Email: info@cultureofdewata.id</p>
+                <p>Telp: +62 21 1234 5678</p>
+                <p>Alamat: Jakarta, Indonesia</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Culture of Dewata - Kebudayaan Indonesia. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk scroll ke about (footer)
+        function scrollToAbout() {
+            document.getElementById('about-page1').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Set background untuk navbar (Anda bisa ganti dengan gambar Anda)
+        document.getElementById('navbar').style.backgroundImage = "url('image/batik2.png')";
+        
+        // Set background untuk page 1 (Anda bisa ganti dengan gambar Anda)
+        document.getElementById('page1').style.backgroundImage = "url('image/background.jpg')";
+
+        // --- JavaScript Baru untuk Logo Interaktif ---
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Ambil semua elemen yang dibutuhkan
+            const logoGroup = document.getElementById('logo-group');
+            const codCard = document.getElementById('cod-card');
+            const kemdikbudCard = document.getElementById('kemdikbud-card');
+            const codLogo = document.getElementById('cod-logo');
+            const kemdikbudLogo = document.getElementById('kemdikbud-logo');
+            const closeButtons = document.querySelectorAll('.close-btn');
+
+            // Fungsi untuk mereset semua kartu
+            function resetCards() {
+                logoGroup.classList.remove('active');
+                codCard.classList.remove('active');
+                kemdikbudCard.classList.remove('active');
+            }
+
+            // Tambahkan event listener ke logo CoD
+            codLogo.addEventListener('click', function() {
+                // resetCards(); // Reset dulu jika ada yang aktif
+                // --- PERUBAHAN LOGIKA ---
+                // Toggle saja, jangan reset, agar bisa ditutup
+                if (codCard.classList.contains('active')) {
+                    resetCards();
+                } else {
+                    resetCards();
+                    logoGroup.classList.add('active');
+                    codCard.classList.add('active');
+                }
+            });
+
+            // Tambahkan event listener ke logo Kemdikbud
+            kemdikbudLogo.addEventListener('click', function() {
+                // resetCards(); // Reset dulu jika ada yang aktif
+                // --- PERUBAHAN LOGIKA ---
+                if (kemdikbudCard.classList.contains('active')) {
+                    resetCards();
+                } else {
+                    resetCards();
+                    logoGroup.classList.add('active');
+                    kemdikbudCard.classList.add('active');
+                }
+            });
+
+            // Tambahkan event listener untuk semua tombol 'Tutup'
+            closeButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    resetCards();
+                });
+            });
+
+            // --- TAMBAHAN: JavaScript untuk Hamburger Menu ---
+            const hamburger = document.getElementById('hamburger-menu');
+            const navLinks = document.getElementById('nav-links'); // Target ID
+
+            hamburger.addEventListener('click', function() {
+                // Toggle 'active' class pada hamburger dan nav-links
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // (Opsional) Tutup menu jika salah satu link di dalam menu diklik
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    // Cek apakah menu sedang terbuka (terlihat di mobile)
+                    if (hamburger.classList.contains('active')) {
+                        hamburger.classList.remove('active');
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+            // --- AKHIR TAMBAHAN ---
+
+        });
+    </script>
+    </body>
+</html>
